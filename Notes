@@ -1,0 +1,43 @@
+Current Atlikon's Data, Analytics System
+
+1. We have OLTP (Online Transaction PRocessing )- These systems are designed to handle a large volume of quick, real time transactions by many concurrent users.
+Focus: Managing day-to-day operations and ensuring data integrity.
+Operations: Simple CRUD Opearations(Create, Read,Update , Delete)
+Performance: Measure in milli seconds
+
+2. OLAP(Online Analytics PRocessing): OLAP Systems are designed to analyse massive amounts of historical data collected over time from one or more OLTP source
+Focus: Decision support ,identifying trends and complex data mining.
+Operations: complex read-heavy queries that summarize data
+Performance: Measure in seconds or minutes; queries scan millions of rows to find patterns.
+
+3. Within OLAP we have Bronze, Silver and Gold
+    3.1 Bronze - It will contain all the raw data from the OLTP
+    3.2 Silver- It will do all the data preprocessing
+    3.3 Gold - We will generate BI ready columns so we might genrate a derived columns
+
+WE WILL BE BUILDING A DATA PIPELINE FOR THE CHILD COMPANY 
+ which should include a OLTP of Sportbar and ->Lakeflow->Bronze Layer ->Silver Layer-> Gold Data Layer and then finally linking it to the parent companies gold layer so that we can integrate data from both the companies.
+
+ In data engineering, historical backfilling is the process of retroactively processing or "filling in" past data into a system where it is currently missing or incorrect.
+
+While your standard pipeline handles new data as it arrives (streaming or daily batches), a backfill looks backward to ensure your database has a complete and accurate historical record.
+
+When is a Backfill Necessary?
+Recovering from Failures: If a pipeline broke for three days due to a bug or system outage, you must backfill those three days once the fix is deployed to avoid a gap in your reports.
+
+Logic Changes: If you update your "Customer Lifetime Value" formula, you may need to re-run the new logic on the last two years of data so that historical trends match your new business rules.
+
+New System Onboarding: When moving from an old CRM to a new one (like you did in your ETL project), you must backfill all the legacy history so the new system isn't starting from zero.
+
+New Features: If you add a "User Location" field to your database today, you might backfill that field for past records using historical logs.
+
+
+### Step 1
+
+1. We have created the Catalog in the data bricks using pyspark in sql and then created the table fmcg and created bronze layer , silver layer , gold layer for the child company's pipeline 
+
+2. Once all the parent's company data has been added to the gold layer 
+
+3. we created the aws account and we are using the "S3" to store the childs companies data .
+
+4. and in the later part connecting them with the data bricks
